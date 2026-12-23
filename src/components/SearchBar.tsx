@@ -1,4 +1,4 @@
-import { useState , ChangeEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 
 interface SearchBarProps {
     onSearch: (city: string) => void;
@@ -6,17 +6,19 @@ interface SearchBarProps {
 
 function SearchBar({ onSearch }: SearchBarProps) {
     const [query, setQuery] = useState("");
+    function handleChange(event: ChangeEvent<HTMLInputElement>) {
+       setQuery(event.target.value);
+    }
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        onSearch(query);
+        setQuery("");
+    }
 
-
-
-}
-
-function SearchBar(){
     return (
-        <form>
-            <label htmlFor="city">City</label>
-            <input id={"city"} type="text" placeholder="Search for a city..." />
-            <button type={"submit"}>Search</button>
+        <form onSubmit={handleSubmit}>
+            <input id={"city"} value={query} onChange={handleChange} placeholder="Search by city" />
+            <button type={"submit"} >Search</button>
         </form>
     )
 }
