@@ -1,3 +1,16 @@
+import { useState , ChangeEvent } from "react";
+
+interface SearchBarProps {
+    onSearch: (city: string) => void;
+}
+
+function SearchBar({ onSearch }: SearchBarProps) {
+    const [query, setQuery] = useState("");
+
+
+
+}
+
 function SearchBar(){
     return (
         <form>
