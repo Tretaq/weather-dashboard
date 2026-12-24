@@ -1,4 +1,4 @@
-import type  { ForecastResponse, GeocodeResponse, GeocodingResult, GeocodingResponse} from "../data/weather.ts";
+import type  { ForecastResponse, GeocodeResponse, GeocodingResult} from "../data/weather.ts";
 
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
@@ -30,5 +30,5 @@ export async function getForecast(latitude: number,longitude: number,signal?: Ab
         timezone: 'auto',
         forecast_days: '7',
     })
-    return fetchJson<ForecastResponse>(`https://open-meteo.com{params.toString()}`,signal,);
+    return fetchJson<ForecastResponse>(`${FORECAST_URL}?${params.toString()}`,signal);
 }

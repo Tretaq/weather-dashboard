@@ -1,7 +1,9 @@
 import type { dummyForecast} from "../data/dummyWeather.ts";
 
+type ForecastDay = (typeof dummyForecast)[number];
+
 interface ForecastProps {
-    days: dummyForecast[];
+    days: ForecastDay[];
 }
 function Forecast({days}: ForecastProps) {
     return (

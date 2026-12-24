@@ -40,3 +40,5 @@ export interface ForecastResponse{
     daily: DailyData;
     timezone: string;
 }
+
+export type WeatherState = | {status: 'loading'} | {status: 'error'; message: string} | {status: 'success'; place: GeocodingResult; forecast: ForecastResponse};
