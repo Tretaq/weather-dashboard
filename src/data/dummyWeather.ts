@@ -1,4 +1,4 @@
-export interface CurrentWather {
+export interface CurrentWeather {
     city: string;
     country: string;
     temperature: number;
@@ -7,7 +7,7 @@ export interface CurrentWather {
     windSpeed: number;
 }
 
-export const dummyCurrent: CurrentWather = {
+export const dummyCurrent: CurrentWeather = {
     city: 'Wrocław',
     country: 'Poland',
     temperature: 12,
