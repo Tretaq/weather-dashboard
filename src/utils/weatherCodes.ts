@@ -1,4 +1,4 @@
-export type WeatherTheme = 'clear' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm' | ;
+export type WeatherTheme = 'clear' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm' | 'freezing';
 
 export interface WeatherInfo{
     label: string;
@@ -36,3 +36,13 @@ const WEATHER_CODES: Record<number, WeatherInfo> = {
     96: { label: 'Thunderstorm with slight hail', icon: '⛈️', theme: 'storm' },
     99: { label: 'Thunderstorm with heavy hail', icon: '⚡', theme: 'storm' },
 };
+
+const FALLBACK: WeatherInfo = { label: 'Unknown', icon: '❓', theme: 'cloudy'};
+
+export function describeWeather(code:number, isDay = true): WeatherInfo {
+    const info = WEATHER_CODES[code] ?? FALLBACK;
+    if(!isDay && (code === 0 || code === 1)) {
+        return {...info, icon: '🌙' };
+    }
+    return info;
+}

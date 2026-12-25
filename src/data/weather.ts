@@ -42,3 +42,25 @@ export interface ForecastResponse{
 }
 
 export type WeatherState = | {status: 'loading'} | {status: 'error'; message: string} | {status: 'success'; place: GeocodingResult; forecast: ForecastResponse};
+
+export interface DailyForecast {
+    date:string;
+    weatherCode:number;
+    tempMax: number;
+    tempMin: number;
+    rainChance: number;
+    sunrise: string;
+    sunset: string;
+}
+
+export interface CurrentWeather {
+    city: string;
+    region?: string;
+    country: string;
+    temperature: number;
+    feelsLike: number;
+    weatherCode: number;
+    isDay: boolean;
+    humidity: number;
+    windSpeed: number;
+}
