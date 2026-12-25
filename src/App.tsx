@@ -1,6 +1,6 @@
 import './App.css'
 
-import {dummyCurrent, dummyForecast} from "./data/dummyWeather.ts";
+import {type CurrentWather, dummyCurrent, dummyForecast} from "./data/dummyWeather.ts";
 import Header from "./components/Header.tsx";
 import WeatherCard from "./components/WeatherCard.tsx";
 import SearchBar from "./components/SearchBar.tsx";
@@ -49,7 +49,19 @@ function App() {
     }
 
     if(city === '') setCity("Wroclaw");
-    const weather = {...dummyCurrent, city};
+
+    let weather: CurrentWather = {...dummyCurrent, city: city};
+    if(state.status === 'success'){
+        const { current } = state.forecast;
+        weather = {
+            city: state.place.name,
+            country: state.place.country,
+            temperature: Math.round(current.temperature_2m),
+            description: `Weather code ${current.weather_code}`,
+            humidity: current.relative_humidity_2m,
+            windSpeed: Math.round(current.wind_speed_10m),
+        }
+    }
   return (
       <>
         <Header title={"Weather Dashboard"}/>
