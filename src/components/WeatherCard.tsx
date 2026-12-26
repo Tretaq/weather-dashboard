@@ -1,4 +1,4 @@
-import type { CurrentWeather, DailyForecast } from '../data/weather';import type {DailyForecast} from "../data/weather.ts";
+import type { CurrentWeather, DailyForecast } from '../data/weather';
 import {describeWeather} from "../utils/weatherCodes.ts";
 import DetailItem from "./DetailItem.tsx";
 import {formatTime} from "../utils/format.ts";

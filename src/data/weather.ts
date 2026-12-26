@@ -23,7 +23,8 @@ export interface CurrentData{
 export interface HourlyData{
     time: string[];
     temperature_2m: number[];
-    relative_humidity_2m: number[];
+    precipitation_probability: number[];
+    weather_code: number[];
 }
 export interface DailyData{
     time: string[];

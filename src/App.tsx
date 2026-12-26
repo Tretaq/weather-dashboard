@@ -1,15 +1,13 @@
 import './App.css'
 
-import {type CurrentWeather, dummyCurrent, dummyForecast} from "./data/dummyWeather.ts";
 import Header from "./components/Header.tsx";
-import WeatherCard from "./components/WeatherCard.tsx";
 import SearchBar from "./components/SearchBar.tsx";
-import Forecast from "./components/Forecast.tsx";
 import {useEffect, useState} from "react";
 import type {WeatherState} from "./data/weather.ts";
 import {getForecast, searchCity} from "./api/openMeteo.ts";
 import Loading from "./components/Loading.tsx";
 import ErrorMessage from "./components/ErrorMessage.tsx";
+import WeatherDisplay from "./components/WeatherDisplay.tsx";
 function App() {
     const [city, setCity] = useState("Wroclaw");
     const [recent,setRecent] = useState<string[]>([]);
@@ -73,15 +71,7 @@ function App() {
           )}
           {state.status === 'loading' && <Loading/>}
           {state.status === 'error' && (<ErrorMessage message={state.message} onRetry={handleRetry}/>)}
-          {state.status === 'success' && <><WeatherCard weather={{
-              city: state.place.name,
-              country: state.place.country,
-              temperature: Math.round(state.forecast.current.temperature_2m),
-              description: `Weather code ${state.forecast.current.weather_code}`,
-              humidity: state.forecast.current.relative_humidity_2m,
-              windSpeed: Math.round(state.forecast.current.wind_speed_10m),
-          }}/>
-              <Forecast days={dummyForecast}/></> }
+          {state.status === 'success' && (<WeatherDisplay place={state.place} forecast={state.forecast}/>)}
 
       </>
   )
