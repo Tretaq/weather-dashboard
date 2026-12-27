@@ -1,5 +1,5 @@
 import type {HourlyPoint} from "../data/weather.ts";
-import {Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
+import {CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 
 
 interface TemperatureChartProps {
@@ -9,11 +9,12 @@ interface TemperatureChartProps {
 function TemperatureChart({ points }: TemperatureChartProps) {
     return (
         <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={points} >
-                <XAxis dataKey="hour" />
-                <YAxis unit="°" />
+            <LineChart data={points} margin={{top: 10, right: 10, left: -20, bottom: 0}}>
+            <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3}/>
+            <XAxis  dataKey="label" interval={2} tickLine={false} axisLine={false} />
+                <YAxis unit="°" tickLine={false} axisLine={false}/>
                 <Tooltip />
-                <Line dataKey="temperature"  stroke="var(--accent)"/>
+                <Line dataKey="temperature"  stroke="#38bdf8" type="monotone" strokeWidth={2} dot={false} unit="°"/>
             </LineChart>
         </ResponsiveContainer>
     )

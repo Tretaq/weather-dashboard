@@ -7,29 +7,24 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
-
-interface RainDataPoint {
-    time: string;
-    rain: number;
-}
+import type {HourlyPoint} from "../data/weather.ts";
 
 interface RainChartProps {
-    data: RainDataPoint[];
+    points: HourlyPoint[];
 }
 
-export function RainChart({ data }: RainChartProps) {
+export function RainChart({ points }: RainChartProps) {
     return (
-        <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="time" tickLine={false} axisLine={false} />
+        <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={points} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3}/>
+                <XAxis dataKey="label" tickLine={false} axisLine={false} />
                 <YAxis unit="%" domain={[0, 100]} tickLine={false} axisLine={false} />
                 <Tooltip
-                    formatter={(value) => [`${value}%`, "Rain Chance"]}
                     cursor={{ fill: "rgba(255,255,255,0.05)" }}
                 />
                 <Bar
-                    dataKey="rain"
+                    dataKey="rainChance"
                     fill="var(--accent)"
                     unit="%"
                     radius={[4, 4, 0, 0]}
