@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type {WeatherState} from "../data/weather.ts";
+import type {GeocodingResult, WeatherState} from "../data/weather.ts";
 import {getForecast, searchCity} from "../api/openMeteo.ts";
 
 interface useWeatherResult {
@@ -7,7 +7,7 @@ interface useWeatherResult {
     reload: () => void;
 }
 
-export function  useWeather(city: string): useWeatherResult {
+export function  useWeather(city: string, onLoaded?: (place: GeocodingResult) => void,): useWeatherResult {
     const [state, setState] = useState<WeatherState>({status: 'loading'})
     const [reloadCount, setReloadCount] = useState(0);
     useEffect(() => {
@@ -23,6 +23,7 @@ export function  useWeather(city: string): useWeatherResult {
                 }
                 const forecast = await getForecast(place.latitude, place.longitude,controller.signal);
                 setState({status: 'success', place, forecast});
+                onLoaded?.(place);
             } catch (err){
                 if(err instanceof DOMException && err.name === "AbortError"){
                     return;
@@ -33,11 +34,11 @@ export function  useWeather(city: string): useWeatherResult {
         }
 
         load();
-        
+
         return () => {
             controller.abort();
         }
-    }, [city, reloadCount]);
+    }, [city, reloadCount, onLoaded]);
 
     function reload() {
         setReloadCount((prev) => prev + 1);
