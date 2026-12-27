@@ -65,3 +65,9 @@ export interface CurrentWeather {
     humidity: number;
     windSpeed: number;
 }
+
+export interface HourlyPoint {
+    label:string;
+    temperature: number;
+    rainChance: number;
+}
