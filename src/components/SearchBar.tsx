@@ -13,7 +13,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
         event.preventDefault();
         const city = query.trim();
         if(!city) return;
-        onSearch(query);
+        onSearch(city);
         setQuery("");
     }
 

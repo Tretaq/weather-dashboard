@@ -102,6 +102,13 @@ form button, button[aria-pressed="true"] {
     color: #0f172a;
     cursor: pointer;
 }
+.detail span {
+    font-size: .85rem;
+    color: var(--muted);
+}
+button {
+    cursor: pointer;
+}
 input::placeholder{
     color: var(--muted);
 }

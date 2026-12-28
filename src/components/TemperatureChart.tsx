@@ -18,7 +18,7 @@ function TemperatureChart({ points }: TemperatureChartProps) {
                     itemStyle={{color: 'var(--text)'}}
                     labelStyle={{color: 'var(--muted)'}}
                 />
-                <Line dataKey="temperature"  stroke="#38bdf8" type="monotone" strokeWidth={2} dot={false} unit="°"/>
+                <Line dataKey="temperature"  stroke="var(--accent)" type="monotone" strokeWidth={2} dot={false} unit="°"/>
             </LineChart>
         </ResponsiveContainer>
     )

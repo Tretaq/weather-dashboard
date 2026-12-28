@@ -19,7 +19,7 @@ function WeatherCard({ weather, today }: WeatherCardProps) {
             </h2>
             <div className="current">
                 <span className="icon">{info.icon}</span>
-                <p>{weather.temperature}°C</p>
+                <p>{weather.temperature}°</p>
                 <p>{info.label}</p>
                 <p>High: {today.tempMax}° - Low: {today.tempMin}°</p>
             </div>
