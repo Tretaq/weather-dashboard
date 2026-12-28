@@ -23,9 +23,7 @@ function App() {
             setCity(newCity);
         }
     }
-    function handleRetry(){
-        reload()
-    }
+
 
 
   return (
@@ -42,7 +40,7 @@ function App() {
             </div>
           )}
           {state.status === 'loading' && <Loading/>}
-          {state.status === 'error' && (<ErrorMessage message={state.message} onRetry={handleRetry}/>)}
+          {state.status === 'error' && (<ErrorMessage message={state.message} onRetry={state.retryable ? reload : undefined}/>)}
           {state.status === 'success' && (<WeatherDisplay place={state.place} forecast={state.forecast}/>)}
 
       </>

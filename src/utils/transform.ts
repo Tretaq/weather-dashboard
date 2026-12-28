@@ -24,7 +24,7 @@ export function toCurrentWeather(place: GeocodingResult, current: CurrentData): 
         region: place.admin1,
         country: place.country,
         temperature: Math.round(current.temperature_2m),
-        feelsLike: Math.round(current.temperature_2m),
+        feelsLike: Math.round(current.apparent_temperature),
         isDay: current.is_day === 1,
         humidity: current.relative_humidity_2m,
         windSpeed: Math.round(current.wind_speed_10m),

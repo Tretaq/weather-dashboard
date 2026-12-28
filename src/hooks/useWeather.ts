@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import type {GeocodingResult, WeatherState} from "../data/weather.ts";
 import {getForecast, searchCity} from "../api/openMeteo.ts";
 
-interface useWeatherResult {
+interface UseWeatherResult {
     state: WeatherState;
     reload: () => void;
 }
 
-export function  useWeather(city: string, onLoaded?: (place: GeocodingResult) => void,): useWeatherResult {
+export function  useWeather(city: string, onLoaded?: (place: GeocodingResult) => void,): UseWeatherResult {
     const [state, setState] = useState<WeatherState>({status: 'loading'})
     const [reloadCount, setReloadCount] = useState(0);
     useEffect(() => {
@@ -17,7 +17,7 @@ export function  useWeather(city: string, onLoaded?: (place: GeocodingResult) =>
             setState({status: 'loading'})
             try{
                 const place = await searchCity(city, controller.signal);
-                if(place == null){
+                if(place === null){
                     setState({status: 'error', message: `city not found: ${city}`})
                     return;
                 }
@@ -29,7 +29,7 @@ export function  useWeather(city: string, onLoaded?: (place: GeocodingResult) =>
                     return;
                 }
                 console.error(err);
-                setState({status: 'error', message: `failed to fetch weather data`})
+                setState({status: 'error', message: `failed to fetch weather data`, retryable: true});
             }
         }
 

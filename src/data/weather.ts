@@ -42,7 +42,7 @@ export interface ForecastResponse{
     timezone: string;
 }
 
-export type WeatherState = | {status: 'loading'} | {status: 'error'; message: string} | {status: 'success'; place: GeocodingResult; forecast: ForecastResponse};
+export type WeatherState = | {status: 'loading'} | {status: 'error'; message: string; retryable?: boolean } | {status: 'success'; place: GeocodingResult; forecast: ForecastResponse};
 
 export interface DailyForecast {
     date:string;
