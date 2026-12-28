@@ -1,0 +1,107 @@
+:root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --radius:16px; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui,sans-serif; background-color: #0f172a; color: var(--text);}
+.sr-only {position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); height: 1px; }
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.app {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    transition: background-color .6s;
+}
+.app-inner { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+input {
+    flex:1;
+    min-width: 0;
+    padding: .7rem 1rem;
+    border: none;
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--text);
+    font:inherit;
+}
+button {
+    padding: .5rem 1rem;
+    border: none;
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--text);
+    font-weight: 600;
+}
+.weather-card, .chart-card, [role=alert], [role= status] {
+    margin-top:1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--card);
+}
+.current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap:.5rem 1rem;
+}
+.current p {
+    margin: 0;
+}
+.current p:first-of-type {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+.icon{
+    font-size: 3.5rem;
+}
+.details-grid, .forecast-list{
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
+    gap:.75rem;
+    padding: 0;
+    list-style: none;
+}
+.detail {
+    display: flex;
+    flex-direction: column;
+}
+.forecast-day{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:.25rem;
+    padding: 1rem .5rem;
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: center;
+}
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--muted);
+}
+footer a {
+    color: var(--accent);
+}
+
+.theme-night { --bg:#020617; --card:#0f172a; --accent:#818cf8; }
+.theme-clear { --bg:#0c4a6e; --card:#075985; --accent:#fde047; --muted:#bae6fd; }
+.theme-cloudy, .theme-fog { --bg:#334155; --card:#475569; --accent:#e2e8f0; --muted:#cbd5e1; }
+.theme-rain, .theme-storm { --bg:#172554; --card:#1e3a8a; --accent:#7dd3fc; --muted:#bfdbfe; }
+.theme-snow, .theme-freezing { --bg:#164e63; --card:#155e75; --accent:#e0f2fe; --muted:#bae6fd; }
+
+form, .chips, .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap:.5rem;
+    margin-top: .75rem;
+}
+form button, button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #0f172a;
+    cursor: pointer;
+}
+input::placeholder{
+    color: var(--muted);
+}

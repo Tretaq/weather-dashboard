@@ -24,11 +24,11 @@ function WeatherCard({ weather, today }: WeatherCardProps) {
                 <p>High: {today.tempMax}° - Low: {today.tempMin}°</p>
             </div>
             <div className="details-grid">
-                <DetailItem label={"Feels like"} value={`${weather.feelsLike}°C`}/>
+                <DetailItem label={"Feels like"} value={`${weather.feelsLike}°`}/>
                 <DetailItem label={"Humidity"} value={`${weather.humidity}%`}/>
                 <DetailItem label={"Wind"} value={`${weather.windSpeed} km/h`}/>
-                <DetailItem label={"Sunrise"} value={`${formatTime(today.sunrise)}`}/>
-                <DetailItem label={"Sunset"} value={`${formatTime(today.sunset)}`}/>
+                <DetailItem label={"Sunrise"} value={formatTime(today.sunrise)}/>
+                <DetailItem label={"Sunset"} value={formatTime(today.sunset)}/>
             </div>
         </section>
     );

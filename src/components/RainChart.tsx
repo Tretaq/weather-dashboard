@@ -22,6 +22,9 @@ export function RainChart({ points }: RainChartProps) {
                 <YAxis unit="%" domain={[0, 100]} tickLine={false} axisLine={false} />
                 <Tooltip
                     cursor={{ fill: "rgba(255,255,255,0.05)" }}
+                    contentStyle={{background: 'var(--card)', border: 'none', borderRadius: 8, color: 'var(--text)'}}
+                    itemStyle={{color: 'var(--text)'}}
+                    labelStyle={{color: 'var(--muted)'}}
                 />
                 <Bar
                     dataKey="rainChance"

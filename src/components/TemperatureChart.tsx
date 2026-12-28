@@ -13,7 +13,11 @@ function TemperatureChart({ points }: TemperatureChartProps) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3}/>
             <XAxis  dataKey="label" interval={2} tickLine={false} axisLine={false} />
                 <YAxis unit="°" tickLine={false} axisLine={false}/>
-                <Tooltip />
+                <Tooltip
+                    contentStyle={{backgroundColor: 'var(--card)', border: 'none', borderRadius: 8, color: 'var(--text)'}}
+                    itemStyle={{color: 'var(--text)'}}
+                    labelStyle={{color: 'var(--muted)'}}
+                />
                 <Line dataKey="temperature"  stroke="#38bdf8" type="monotone" strokeWidth={2} dot={false} unit="°"/>
             </LineChart>
         </ResponsiveContainer>

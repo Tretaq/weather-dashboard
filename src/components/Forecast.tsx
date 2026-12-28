@@ -9,7 +9,7 @@ function Forecast({days}: ForecastProps) {
     return (
         <section>
             <h2>7-day forecast</h2>
-            <ul>
+            <ul className="forecast-list">
                 {days.map( (day, index) => (
                         <ForecastDay key={day.date} day={day} index={index}></ForecastDay>
                     ))}
