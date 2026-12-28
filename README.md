@@ -4,6 +4,8 @@ A weather dashboard for any city in the world. Search for a place and see the cu
 
 **Live demo:** 
 
+https://weather-dashboard-sigma-beige.vercel.app/
+
 ## Features
 
 - City search with the geocoding Api
